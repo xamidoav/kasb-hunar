@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Ro'yxatdan O'tish - Kasb-hunar Portali</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Padding hisobga olinadi */
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .user-type-selector {
+            margin-bottom: 20px;
+            text-align: center;
+            padding: 10px;
+            border: 1px dashed #007bff;
+            border-radius: 4px;
+        }
+        #expert-fields, #client-fields {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>👤 Ro'yxatdan O'tish</h2>
+    <form id="registrationForm">
+        
+        <div class="user-type-selector">
+            <label for="userType">Siz kimsiz?</label>
+            <select id="userType" onchange="toggleFields()">
+                <option value="">--- Tanlang ---</option>
+                <option value="mutaxassis">Mutaxassis (Ishchi)</option>
+                <option value="mijoz">Mijoz (Ish Beruvchi)</option>
+            </select>
+        </div>
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="password">Parol (kamida 6 belgi):</label>
+        <input type="password" id="password" name="password" required minlength="6">
+
+        <div id="expert-fields" style="display: none;">
+            <hr>
+            <label for="fullName">F.I.Sh:</label>
+            <input type="text" id="fullName" name="fullName">
+
+            <label for="profession">Kasbingiz / Xizmat Turi:</label>
+            <input type="text" id="profession" name="profession" placeholder="Masalan: Santexnik, Dasturchi, Usta">
+        </div>
+
+        <div id="client-fields" style="display: none;">
+            <hr>
+            <label for="organizationName">Tashkilot/Kompaniya Nomi:</label>
+            <input type="text" id="organizationName" name="organizationName">
+            
+            <label for="clientPhone">Telefon Raqami (Ixtiyoriy):</label>
+            <input type="text" id="clientPhone" name="clientPhone" placeholder="+998 XX YYY YY YY">
+        </div>
+
+        <button type="submit">Ro'yxatdan O'tish</button>
+    </form>
+</div>
+
+Coreldraw portfolio🫆, [14.12.2025 16:50]
+<script>
+    function toggleFields() {
+        const userType = document.getElementById('userType').value;
+        const expertFields = document.getElementById('expert-fields');
+        const clientFields = document.getElementById('client-fields');
+        
+        // Barcha maydonlarni yashirish
+        expertFields.style.display = 'none';
+        clientFields.style.display = 'none';
+
+        // Tanlangan turga qarab tegishli maydonlarni ko'rsatish
+        if (userType === 'mutaxassis') {
+            expertFields.style.display = 'block';
+        } else if (userType === 'mijoz') {
+            clientFields.style.display = 'block';
+        }
+    }
+
+    // Forma yuborilganda (Bu yerda backend bilan ulanish kerak)
+    document.getElementById('registrationForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Formaning avtomatik yuborilishini to'xtatish
+        
+        const userType = document.getElementById('userType').value;
+        
+        if (!userType) {
+            alert("Iltimos, foydalanuvchi turini tanlang!");
+            return;
+        }
+
+        // Ma'lumotlarni yig'ish (bu ma'lumotlar keyinroq AJAX/Fetch orqali serverga yuboriladi)
+        const formData = {
+            userType: userType,
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value,
+            // ... boshqa maydonlar
+        };
+
+        console.log("Forma ma'lumotlari:", formData);
+        alert("Ro'yxatdan o'tish kodi hozircha faqat konsolda ko'rinadi. Keyingi qadamda buni serverga ulaymiz!");
+        
+        // *** KEYINGI BOSQICH: Shu yerda ma'lumotlar serverdagi /api/register manziliga yuboriladi (masalan, Fetch API orqali).
+    });
+</script>
+
+</body>
+</html>
